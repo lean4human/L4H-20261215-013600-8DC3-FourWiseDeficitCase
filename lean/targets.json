@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-013600-8DC3-FourWiseDeficitCase",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "2f2302fcbbecb1488fc35b1f5ec377757e8d4ab92949b4fa932255ab301ea867",
+      "source": {
+        "revision": "562e8d0bfa7fd87d968b7c53324c2ca967b20b19",
+        "path": "README.md",
+        "sha256": "2349087fcc1504d730759608c670dce80f3993bf31d79e00bcc3fb9c0ce8a25c",
+        "authors": [
+          "Peter Frankl",
+          "Jian Wang"
+        ],
+        "locator": "Section 2, Proposition 2.5, page 3",
+        "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "If the minimum triple-union deficit is two and the minimum pair-union deficit is at least four, the minimum degree in a covering four-wise union downset is strictly below $2^n/32$.",
+          "title": "A strict four-wise degree bound in the small triple-deficit case",
+          "value": "This result isolates a step in the finite union family argument so its hypotheses and conclusion can be checked independently."
+        },
+        "zh": {
+          "statement": "若覆盖四重并集下闭族的最小三重并集缺口为二且最小二重并集缺口至少为四，则其最小度严格小于 $2^n/32$。",
+          "title": "三重并集缺口较小时的严格四重最小度界",
+          "value": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。"
+        }
+      }
+    }
+  }
 }
