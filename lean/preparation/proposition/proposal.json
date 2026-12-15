@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Proposition 2.5 . Suppose that $t_{3}(\\mathcal{F})=2$ and $t_{2}(\\mathcal{F})\\geq 4$ . Then $\\delta(\\mathcal{F})<2^{n-5}$ .",
+      "id": "source-result",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ F : Family n, covering F → downset F → unionDeficitAtLeast F 4 1 →\n    unionDeficitAtLeast F 3 2 → ¬ unionDeficitAtLeast F 3 3 →\n    unionDeficitAtLeast F 2 4 → ∃ x : Fin n, 32 * degree F x < 2 ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-562e8d0bfa7fd87d968b7c53324c2ca967b20b19",
+  "reading": {
+    "en": {
+      "contribution": "The triple deficit is exactly two because at least two points are always missing and the universal deficit of three fails.",
+      "credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+      "motivation": "This result isolates a step in the finite union family argument so its hypotheses and conclusion can be checked independently.",
+      "statement": "If the minimum triple-union deficit is two and the minimum pair-union deficit is at least four, the minimum degree in a covering four-wise union downset is strictly below $2^n/32$.",
+      "title": "A strict four-wise degree bound in the small triple-deficit case"
+    },
+    "zh": {
+      "contribution": "用两个全称缺口条件表达恰当的三重并集缺口，得到严格上界。",
+      "credit": "Peter Frankl 与 Jian Wang 在所引固定版本给出此结果或其应用。",
+      "motivation": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。",
+      "statement": "若覆盖四重并集下闭族的最小三重并集缺口为二且最小二重并集缺口至少为四，则其最小度严格小于 $2^n/32$。",
+      "title": "三重并集缺口较小时的严格四重最小度界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-013600-8DC3-FourWiseDeficitCase",
+  "review_scope": {
+    "boundary_cases": "The triple deficit is exactly two because at least two points are always missing and the universal deficit of three fails.",
+    "correspondence": {
+      "conclusion": "The triple deficit is exactly two because at least two points are always missing and the universal deficit of three fails.",
+      "correspondence": "The triple deficit is exactly two because at least two points are always missing and the universal deficit of three fails.",
+      "definitions": "The ground set is the labeled finite set of the indicated size. A family consists of distinct subsets. Degrees count family members containing the point. Choices of members allow repetition.",
+      "hypotheses": "The triple deficit is exactly two because at least two points are always missing and the universal deficit of three fails.",
+      "reviewer": "site-review-jTnTW299sTUwQ4dBAVYwGm3RXIdbdDvM9lkKXMUtURk",
+      "scope": "Section 2, Proposition 2.5, page 3",
+      "source_statement": "The triple deficit is exactly two because at least two points are always missing and the universal deficit of three fails."
+    },
+    "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+    "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+    "nonvacuity": "The finite domain includes empty families when coverage or nonemptiness is not required. A singleton family or a family of all singletons supplies a finite test in the relevant positive ground-set cases.",
+    "preparer": "site-publication-562e8d0bfa7fd87d968b7c53324c2ca967b20b19",
+    "reviewer": "site-review-jTnTW299sTUwQ4dBAVYwGm3RXIdbdDvM9lkKXMUtURk",
+    "source_sha256": "2349087fcc1504d730759608c670dce80f3993bf31d79e00bcc3fb9c0ce8a25c",
+    "target_digest": "2f2302fcbbecb1488fc35b1f5ec377757e8d4ab92949b4fa932255ab301ea867"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Frankl",
+      "Jian Wang"
+    ],
+    "locator": "Section 2, Proposition 2.5, page 3",
+    "path": "README.md",
+    "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+    "revision": "562e8d0bfa7fd87d968b7c53324c2ca967b20b19",
+    "sha256": "2349087fcc1504d730759608c670dce80f3993bf31d79e00bcc3fb9c0ce8a25c"
+  },
+  "source_digest": "2349087fcc1504d730759608c670dce80f3993bf31d79e00bcc3fb9c0ce8a25c",
+  "sources": {
+    "README.md": {
+      "sha256": "2349087fcc1504d730759608c670dce80f3993bf31d79e00bcc3fb9c0ce8a25c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Analysis.Real.Sqrt\n\nopen scoped BigOperators\n\nabbrev Family (n : ℕ) := Finset (Finset (Fin n))\n\ndef degree {n : ℕ} (F : Family n) (x : Fin n) : ℕ :=\n  (F.filter fun A => x ∈ A).card\n\ndef covering {n : ℕ} (F : Family n) : Prop :=\n  ∀ x : Fin n, ∃ A ∈ F, x ∈ A\n\ndef downset {n : ℕ} (F : Family n) : Prop :=\n  ∀ A ∈ F, ∀ B ⊆ A, B ∈ F\n\ndef unionDeficitAtLeast {n : ℕ} (F : Family n) (r d : ℕ) : Prop :=\n  ∀ A : Fin r → Finset (Fin n), (∀ i, A i ∈ F) →\n    ((Finset.univ.biUnion A).card : ℕ) + d ≤ n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ F : Family n, covering F → downset F → unionDeficitAtLeast F 4 1 →\n    unionDeficitAtLeast F 3 2 → ¬ unionDeficitAtLeast F 3 3 →\n    unionDeficitAtLeast F 2 4 → ∃ x : Fin n, 32 * degree F x < 2 ^ n\n",
+    "state": "preparing",
+    "target_digest": "2f2302fcbbecb1488fc35b1f5ec377757e8d4ab92949b4fa932255ab301ea867"
+  },
+  "target_id": "proposition"
+}
