@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "2f2302fcbbecb1488fc35b1f5ec377757e8d4ab92949b4fa932255ab301ea867",
-      "source": {
-        "revision": "562e8d0bfa7fd87d968b7c53324c2ca967b20b19",
-        "path": "README.md",
-        "sha256": "2349087fcc1504d730759608c670dce80f3993bf31d79e00bcc3fb9c0ce8a25c",
-        "authors": [
-          "Peter Frankl",
-          "Jian Wang"
-        ],
-        "locator": "Section 2, Proposition 2.5, page 3",
-        "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition."
-      },
       "reading": {
         "en": {
           "statement": "If the minimum triple-union deficit is two and the minimum pair-union deficit is at least four, the minimum degree in a covering four-wise union downset is strictly below $2^n/32$.",
@@ -36,7 +23,44 @@
           "title": "三重并集缺口较小时的严格四重最小度界",
           "value": "此命题独立列出有限并集族论证中使用的条件和结论，便于核验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The triple deficit is exactly two because at least two points are always missing and the universal deficit of three fails.",
+        "correspondence": {
+          "conclusion": "The triple deficit is exactly two because at least two points are always missing and the universal deficit of three fails.",
+          "correspondence": "The triple deficit is exactly two because at least two points are always missing and the universal deficit of three fails.",
+          "definitions": "The ground set is the labeled finite set of the indicated size. A family consists of distinct subsets. Degrees count family members containing the point. Choices of members allow repetition.",
+          "hypotheses": "The triple deficit is exactly two because at least two points are always missing and the universal deficit of three fails.",
+          "reviewer": "site-review-jTnTW299sTUwQ4dBAVYwGm3RXIdbdDvM9lkKXMUtURk",
+          "scope": "Section 2, Proposition 2.5, page 3",
+          "source_statement": "The triple deficit is exactly two because at least two points are always missing and the universal deficit of three fails."
+        },
+        "dependencies": "Mathlib finite sets, products and sums, and real square roots and powers for the Fourier bound.",
+        "domains": "Finite subsets, finite families, natural cardinalities and real scalars where indicated.",
+        "evidence": {
+          "audit_sha256": "5faaf0278c048be5a1f2fac25a56ca4df2a329ccfab36e6efc2e79dc5fcda64c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb1cc8b41078cb9c7a30d7261391c37fc0a72327b905239012602a547cb6be3c"
+        },
+        "nonvacuity": "The finite domain includes empty families when coverage or nonemptiness is not required. A singleton family or a family of all singletons supplies a finite test in the relevant positive ground-set cases.",
+        "preparer": "site-publication-562e8d0bfa7fd87d968b7c53324c2ca967b20b19",
+        "reviewer": "site-review-jTnTW299sTUwQ4dBAVYwGm3RXIdbdDvM9lkKXMUtURk",
+        "source_sha256": "2349087fcc1504d730759608c670dce80f3993bf31d79e00bcc3fb9c0ce8a25c",
+        "target_digest": "2f2302fcbbecb1488fc35b1f5ec377757e8d4ab92949b4fa932255ab301ea867"
+      },
+      "source": {
+        "authors": [
+          "Peter Frankl",
+          "Jian Wang"
+        ],
+        "locator": "Section 2, Proposition 2.5, page 3",
+        "path": "README.md",
+        "prior_credit": "Peter Frankl and Jian Wang establish this result or give its application in the fixed edition.",
+        "revision": "562e8d0bfa7fd87d968b7c53324c2ca967b20b19",
+        "sha256": "2349087fcc1504d730759608c670dce80f3993bf31d79e00bcc3fb9c0ce8a25c"
+      },
+      "state": "ready",
+      "target_digest": "2f2302fcbbecb1488fc35b1f5ec377757e8d4ab92949b4fa932255ab301ea867"
     }
   }
 }
